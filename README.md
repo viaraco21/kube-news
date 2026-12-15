@@ -8,7 +8,8 @@ Neste projeto eu utilizei o cluster kubernetes da cloud.digitalocean e configure
 Comando
 ~/.kube/config
 
-export KUBECONFIG=/mnt/c/Users/renat/Downloads/k8s-1-37-2-raco-kubeconfig.yaml
+export KUBECONFIG=/mnt/c/Users/renat/Downloads/k8s-1-37-2-do-2-nyc3-1797332032056-kubeconfig.yaml 
+
 echo "$KUBECONFIG"
 kubectl get nodes
 
@@ -71,15 +72,25 @@ O Secret `grafana-admin` precisa existir antes de iniciar o Grafana. Crie o name
 kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
 kubectl create secret generic grafana-admin \
   --namespace monitoring \
-  --from-literal=password='TROQUE_POR_UMA_SENHA_FORTE' \
+  --from-literal=password='Sarah2026@' \
   --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply -f k8s/monitoring.yaml
+```
+
+O manifesto principal cria também as ServiceAccounts e permissões RBAC necessárias ao Prometheus, ao kube-state-metrics e aos exporters. Para corrigir uma instalação anterior, reaplique-o e aguarde os componentes:
+
+```bash
+kubectl apply -f k8s/monitoring.yaml
+kubectl rollout status deployment/prometheus -n monitoring
+kubectl rollout status deployment/grafana -n monitoring
+kubectl rollout status deployment/kube-state-metrics -n monitoring
+kubectl rollout status daemonset/node-exporter -n monitoring
 ```
 
 Para verificar se os componentes iniciaram:
 
 ```bash
-kubectl get pods,svc -n monitoring
+kubectl get deployments,daemonsets,pods,svc,endpoints -n monitoring
 ```
 
 ### Acesso e validação
