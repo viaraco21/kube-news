@@ -90,7 +90,7 @@ kubectl rollout status daemonset/node-exporter -n monitoring
 Para verificar se os componentes iniciaram:
 
 ```bash
-kubectl get deployments,daemonsets,pods,svc,endpoints -n monitoring
+kubectl get deployments,daemonsets,pods,svc,endpointslices -n monitoring
 ```
 
 ### Acesso e validação remoto
