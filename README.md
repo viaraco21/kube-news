@@ -192,5 +192,16 @@ Link para ter $ 200 na Digital Ocean
 
 https://m.do.co/c/a939ecc60dfa
 
+*****************************************************************************************************************************************************
+
+Para listar os recursos associados a todos os projetos da sua conta, rode este bloco no WSL:
+comando para saber se tem alguma infra criada na conta
+
+for project_id in $(doctl projects list --format ID --no-header); do
+  echo "=== Projeto $project_id ==="
+  doctl projects resources list "$project_id"
+done
+
+doctl kubernetes cluster list
 
 by Renato Aurelio
